@@ -25,18 +25,23 @@ Data is not included in this repo. Download it from Kaggle into `data/`.
 
 ## Data cleaning
 - **Duplicates:** removed 5,164 extra copies of rows in the coupon table
-- **Missing values:** no NULLs; hidden missing values handled ("Unknown" labels in demographics,
-  15 blank products with no sales). Kids information rebuilt using household type and size.
-  Marital status not used (43% unknown)
+- **Missing values:** 
+    - No NULLs
+    - Hidden missing values handled ("Unknown" labels in demographics, 15 blank products with no sales)
+    - Kids information rebuilt using household type and size
+    - Marital status not used (43% unknown)
 - **Non-store products removed:** gasoline, gift cards, coupon entries, tickets and unknown items,
   plus baskets with $0 total sales. This removed 1.2% of rows but 8.4% of sales, mostly gasoline
 - **Spend measure:** `sales_value`, the amount the store receives after loyalty-card discounts
 - **Table links:** every purchase matches a product, and every campaign household,
   campaign and redeemed coupon links correctly
-- **Time:** households were added to the study gradually over weeks 1–17, and weeks 1 and 102
-  are partial. Week-by-week analysis uses the stable period, **weeks 18–101**
-- **Campaigns:** all start in week 33 or later; 2 campaigns that run past the data are excluded
-  from the campaign comparison. 916 households were never targeted (comparison group)
+- **Time:** 
+    - households were added to the study gradually over weeks 1–17, and weeks 1 and 102 are partial
+    - Week-by-week analysis uses the stable period, **weeks 18–101**
+- **Campaigns:** 
+    - all start in week 33 or later (after week 18 ✅)
+    - 2 campaigns that run past the data (after week 101) are excluded from the campaign comparison
+    - 916 households were never targeted (used as comparison group)
 
 ## Core table
 `hh_week`: 
