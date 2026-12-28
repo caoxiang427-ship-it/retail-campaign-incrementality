@@ -1,27 +1,38 @@
 # Do Supermarket Campaigns Actually Increase Spending?
 
-**Question:** Is the retailer spending its marketing on customers who would buy anyway?
+**Question**: Is the retailer spending its marketing budget on customers who would make those purchases anyway?
 
-Using two years of loyalty-card data from 2,500 households, this project tests whether
-marketing campaigns increased household spending, which customer groups the campaigns
-reached, and which customers are at risk of leaving.
+Using 2 years of loyalty-card data from 2,500 households at one supermarket chain, this project tests whether marketing campaigns increased household spending, which types of shoppers the campaigns reach, and whether they reach the customers who are about to leave.
+
+## Key findings
+1. No robust evidence that campaigns increased spending. Across the three largest campaigns (approximately 1,100 households each), the difference-in-differences estimates were not consistently different from zero. The two initially significant effects disappeared when targeted households were compared with never-targeted households with similar pre-campaign spending.
+
+2. Campaigns overwhelmingly target customers who already shop the most. 98% of frequent top-up shoppers and 84% of big-basket shoppers received campaigns, compared with just 16% of occasional shoppers. Heavy shoppers also redeem the most coupons without measurably increasing their spending, suggesting that discounts may largely subsidise purchases they would have made anyway.
+
+3. The customers most at risk of leaving receive little attention. A recent gap in shopping, rather than low shopping frequency, is the strongest warning sign of churn (logistic regression, AUC = 0.887). Among the 249 households with the highest predicted churn risk (top 10%), 36.5% churned, about 8 times the rate among other households, yet none of them received a campaign afterwards. 
+
+**Summary**: the retailer spends its campaigns on customers who would buy anyway, while overlooking those at risk of disengaging.
+
+## Recommendations
+_In progress._
 
 ## Data
 [dunnhumby – The Complete Journey](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey)
-- 2.6M purchase rows from 2,500 households over 102 weeks
+- 2.6M purchase rows from 2,500 households over 102 weeks, at one supermarket chain
 - 30 marketing campaigns, coupons and coupon redemptions
 - Demographics for 801 households
 
-Data is not included in this repo. Download it from Kaggle into `data/`.
+Data is not included in this repo. Download it from Kaggle into `data/`
 
-## Analysis plan
-1. **Campaign impact:** did targeted households spend more than similar households that were
-   never targeted? (difference-in-differences, focusing on the three largest campaigns,
-   each reaching ~1,100 households)
-2. **Segmentation:** who are the customers, and which groups do campaigns reach?
-   (RFM, k-means; demographics as a secondary profile)
-3. **Retention:** which customers stop shopping, and are they being targeted?
-   (churn defined as stopping shopping within the stable period)
+## Analysis
+**Part 1: Campaign impact**
+Difference-in-differences with household and week fixed effects on campaigns 8, 13 and 18, comparing targeted with never-targeted households. Repeated within spending groups, comparing targeted households only with never-targeted households who had a similar average weekly spend in earlier weeks (similar spending levels), to avoid regression to the mean.
+
+**Part 2: Segmentation**
+Characterised each household using seven behaviour features: recency, frequency, monetary, basket size, store-brand share, discount share, departments. Applied k-means clustering with k = 4 to identify distinct customer segments: occasional, budget, big-basket, and frequent top-up shoppers. Then linked these segments to campaign reach, coupon redemption and customer demographics, using chi-square tests to examine differences in targeting and shopping behaviour across groups.
+
+**Part 3: Retention**
+Churn analysis. Defined a clear analysis cut-off, using weeks 18-89 as observation weeks to capture historical shopping behaviour and weeks 90-101 as outcome week to measure churn and lapsing. Built a logistic regression model using observation-period features only, ensuring that future shopping behaviour did not leak into the predictors. Used the model to identify households at high risk of churn, then examined whether these households were subsequently reached by marketing campaigns to assess whether promotional efforts were reaching customers most at risk of disengaging. 
 
 ## Data cleaning
 - **Duplicates:** removed 5,164 extra copies of rows in the coupon table
@@ -43,21 +54,16 @@ Data is not included in this repo. Download it from Kaggle into `data/`.
     - 2 campaigns that run past the data (after week 101) are excluded from the campaign comparison
     - 916 households were never targeted (used as comparison group)
 
-## Core table
-`hh_week`: 
-- one row per household per week (weeks 18–101) with spend and number of trips 
-- weeks with no shopping are 0
-- 209,568 rows, 2,500 households, totals checked against the cleaned data
-
 ## Notebooks
 1. `01_setup_and_cleaning.ipynb`: data checks and cleaning decisions
-2. `02_core_table.ipynb`: builds the household-week table
+2. `02_core_table.ipynb`: household-week spend and trips table
+3. `03_campaign_impact.ipynb`: Part 1
+4. `04_segmentation.ipynb`: Part 2
+5. `05_retention.ipynb`: Part 3
 
-## Key findings
-_In progress._
 
 ## Tools
-SQL (DuckDB) · Python (pandas, statsmodels, scikit-learn) · Tableau
+SQL (DuckDB) · Python (pandas, pyfixest, statsmodels, scikit-learn) · Tableau
 
 ## How to run
 1. Download the data into `data/`
@@ -66,10 +72,9 @@ SQL (DuckDB) · Python (pandas, statsmodels, scikit-learn) · Tableau
 4. Run the notebooks in order
 
 ## Limitations
-- Data is from an older, anonymised study. Shopping has shifted online since, but the
-  targeting question applies equally to app vouchers
-- Campaigns were not randomly assigned, so campaign effects are estimated by comparing
-  with similar never-targeted households, not proven
-- Households joined the study at different times, so a household's first purchase in the data
-  is not when it became a customer. Retention is measured by whether customers stop purchasing, not how long they have been customers
-- Demographics are available for only 801 of 2,500 households
+- Campaigns were not randomly assigned (retailer chose who got each campaign, mostly heavy shoppers), so we cannot just simply compare targted and never-targeted households because they were different to begin with. Difference-in-differences gets around this by comparing changes, but only works with the parallel trends assumption, where both groups would have changed their spending in the same way without the campaign
+- To measure the campaign's effect on heavy spenders, we need heavy spenders who weren't targeted, to show what happens without the campaign. But almost no heavy spenders were left untargeted, so the effect for them cannot be measured reliably
+- Only total spend at this supermarket chain is measured. Campaigns might still change what people buy, for example getting them to switch to a promoted brand, even if their total spend stays the same, and this analysis wouldn't detect that
+- Segments overlap (silhouette 0.16–0.18), and demographics cover only 801 households, mostly heavy shoppers
+- The churn cut-off (week 89) is an analysis choice, not a date the retailer used, and only about 6 campaigns started after the cutoff date to examine whether at-risk households were targeted by later campaigns
+- Data is from an older, anonymised study. Shopping has shifted online since, but the targeting question applies equally to app vouchers
