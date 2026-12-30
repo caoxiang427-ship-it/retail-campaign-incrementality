@@ -5,13 +5,13 @@
 Using 2 years of loyalty-card data from 2,500 households at one supermarket chain, this project tests whether marketing campaigns increased household spending, which types of shoppers the campaigns reach, and whether they reach the customers who are about to leave.
 
 ## Key findings
-1. No robust evidence that campaigns increased spending. Across the three largest campaigns (approximately 1,100 households each), the difference-in-differences estimates were not consistently different from zero. The two initially significant effects disappeared when targeted households were compared with never-targeted households with similar pre-campaign spending.
+1. No robust evidence that campaigns increased spending. Across the three largest campaigns (approximately 1,100 households each), the difference-in-differences estimates were not consistently different from zero. The two initially significant effects disappeared when targeted households were compared with never-targeted households with similar pre-campaign spending. This means the effect is uncertain, not that it is zero.
 
-2. Campaigns overwhelmingly target customers who already shop the most. 98% of frequent top-up shoppers and 84% of big-basket shoppers received campaigns, compared with just 16% of occasional shoppers. Heavy shoppers also redeem the most coupons without measurably increasing their spending, suggesting that discounts may largely subsidise purchases they would have made anyway.
+2. Campaigns overwhelmingly target customers who already shop the most. 98% of frequent top-up shoppers and 84% of big-basket shoppers received campaigns, compared with just 16% of occasional shoppers. Heavy shoppers also redeem the most coupons without measurably increasing their spending, suggesting that discounts may largely subsidise purchases they would have made anyway. But this cannot be confirmed because almost all heavy shoppers were targeted, just a hypothesis. 
 
-3. The customers most at risk of leaving receive little attention. A recent gap in shopping, rather than low shopping frequency, is the strongest warning sign of churn (logistic regression, AUC = 0.887). Among the 249 households with the highest predicted churn risk (top 10%), 36.5% churned, about 8 times the rate among other households, yet none of them received a campaign afterwards. 
+3. The customers most at risk of leaving receive little attention. A recent gap in shopping, rather than low shopping frequency, is the strongest warning sign of churn (logistic regression, AUC = 0.887). Among the 249 households with the highest predicted churn risk (top 10%), 36.5% churned, about 8 times the rate among other households, yet none of them received a campaign afterwards. These households spend only about $4 a week, so the bigger opportunity is heavy shoppers who cut back.
 
-**Summary**: the retailer spends its campaigns on customers who would buy anyway, while campaigns don't respond when valuable customers start to cut back on spending.
+**Summary**: the retailer spends its campaigns on customers who would buy anyway, while campaigns don't respond when valuable customers start to cut back on spending. A random holdout would give a more reliable proof that they add sales.
 
 ## Recommendations
 1. **Test whether campaigns aimed at heavy shoppers add sales**
@@ -83,5 +83,5 @@ SQL (DuckDB) · Python (pandas, pyfixest, statsmodels, scikit-learn) · Tableau
 - To measure the campaign's effect on heavy spenders, we need heavy spenders who weren't targeted, to show what happens without the campaign. But almost no heavy spenders were left untargeted, so the effect for them cannot be measured reliably
 - Only total spend at this supermarket chain is measured. Campaigns might still change what people buy, for example getting them to switch to a promoted brand, even if their total spend stays the same, and this analysis wouldn't detect that
 - Segments overlap (silhouette 0.16–0.18), and demographics cover only 801 households, mostly heavy shoppers
-- The churn cut-off (week 89) is an analysis choice, not a date the retailer used, and only about 6 campaigns started after the cutoff date to examine whether at-risk households were targeted by later campaigns
+- The churn cut-off (week 89) is an analysis choice, not a date the retailer used, and only 5 campaigns started after the cutoff date to examine whether at-risk households were targeted by later campaigns. 
 - Data is from an older, anonymised study. Shopping has shifted online since, but the targeting question applies equally to app vouchers
