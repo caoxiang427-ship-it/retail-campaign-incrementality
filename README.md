@@ -11,10 +11,17 @@ Using 2 years of loyalty-card data from 2,500 households at one supermarket chai
 
 3. The customers most at risk of leaving receive little attention. A recent gap in shopping, rather than low shopping frequency, is the strongest warning sign of churn (logistic regression, AUC = 0.887). Among the 249 households with the highest predicted churn risk (top 10%), 36.5% churned, about 8 times the rate among other households, yet none of them received a campaign afterwards. 
 
-**Summary**: the retailer spends its campaigns on customers who would buy anyway, while overlooking those at risk of disengaging.
+**Summary**: the retailer spends its campaigns on customers who would buy anyway, while campaigns don't respond when valuable customers start to cut back on spending.
 
 ## Recommendations
-_In progress._
+1. **Test whether campaigns aimed at heavy shoppers add sales**
+Frequent top-up and big-basket shoppers receive 82.5% of campaigns contacts. Part 1 Campaign impact found no robust evidence that the three largest campaigns raised spending, but it could not measure the effect of campaigns on heavy shoppers reliably because almost all of them were targeted. They are also the most likely to redeem coupons, possibly on purchases they would have made anyway. Holding back campaigns from a random part of this group would show whether these contacts actually add sales (A/B test)
+
+2. **Pilot an early alert for heavy shoppers who drop below their own usual level**
+In the final 12 weeks, 140 households lapsed (still shopping, but at under 30% of their usual trip rate). Before that, they spent about 242000 dollars a year, and just 59 heavy shoppers accounted for about 170000 dollars of it. There is no clear sign that current campaign targeting responds to such drops. A weekly check of each heavy shopper's trips against their usual rate could flag these customers early. The pilot should also test which offers win those customers back, since 59% of lapsing frequent top-up shoppers were sent a campaign in those same 12 weeks
+
+3. **Build a random holdout into every campaign, large enough to detect a realistic effect**
+Campaigns were sent to chosen households, so their true effect cannot be measured reliably. Randomly holding back part of each target list would fix this. Small campaigns, including those triggered by a drop in shopping, need a larger holdout (up to half the list, a even split gives the clearest comparison we can get from a small list) or results pooled over several months
 
 ## Data
 [dunnhumby – The Complete Journey](https://www.kaggle.com/datasets/frtgnn/dunnhumby-the-complete-journey)
